@@ -51,6 +51,7 @@ pipeline {
                     sh 'docker tag jenkins-cicd-lab:${BUILD_NUMBER} ${DOCKER_USERNAME}/jenkins-cicd-lab:${BUILD_NUMBER}'
                     sh 'docker push ${DOCKER_USERNAME}/jenkins-cicd-lab:${BUILD_NUMBER}'
                     sh 'docker logout'
+                }
             }
         }
 

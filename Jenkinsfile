@@ -59,18 +59,10 @@ pipeline {
                 echo 'Deploying Docker image to Kubernetes...'
                 sh 'kubectl  set image deployment/jenkins-cicd-lab jenkins-cicd-lab=apharm/jenkins-cicd-lab:${BUILD_NUMBER} -n default'
                 sh 'kubectl rollout status deployment/jenkins-cicd-lab -n default'
-                sh 'kubectl get pods'
-                sh 'kubectl get services'
+                
             }
         }
 
-
-        stage('Deploy') {
-            steps {
-                echo 'Deployment stage completed!'
-            }
-        }
-    }
     post {
         success {
             echo 'Pipeline completed successfully!'

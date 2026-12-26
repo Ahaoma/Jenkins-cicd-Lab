@@ -23,6 +23,15 @@ pipeline {
                 sh 'echo "All tests passed successfully!"'
             }
         }
+        stage('Docker Build') {
+            steps {
+                echo 'Building Docker image...'
+                sh 'docker build -t jenkins-cicd-lab:$BUILD_NUMBER .'
+                sh 'docker images'
+            }
+        }
+
+
         stage('Deploy') {
             steps {
                 echo 'Deployment stage completed!'

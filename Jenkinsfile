@@ -23,6 +23,16 @@ pipeline {
                 sh 'echo "All tests passed successfully!"'
             }
         }
+        stage('Check Docker Environment') {
+            steps {
+                echo 'Checking Docker installation...'
+                sh 'docker --version'
+                sh 'echo "Jenkins PATH: $PATH"'
+                sh 'whoami'
+                sh 'command -v docker || true'
+            }
+        }
+        
         stage('Docker Build') {
             steps {
                 echo 'Building Docker image...'

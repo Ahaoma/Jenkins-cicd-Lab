@@ -26,7 +26,7 @@ pipeline {
         stage('Docker Build') {
             steps {
                 echo 'Building Docker image...'
-                sh 'docker build -t jenkins-cicd-lab:$BUILD_NUMBER .'
+                sh 'docker build -t jenkins-cicd-lab:${BUILD_NUMBER} .'
                 sh 'docker images'
             }
         }
